@@ -6,12 +6,12 @@ This allows you to lower the step count while maintaining quality, effectively t
 
 Its core design intent is **quality enhancement** rather than simply reducing steps: swapping directly from your current sampler (for example, `euler` at 30 steps) gives you better quality at the exact same step count and compute cost—like a drop-in, side-effect-free quality booster.
 
-`sampler_1` is fixed to `euler`, while `sampler_2` is selectable by the user.
-
 It turns the trade-off between stability/speed and detail quality into an adjustable spectrum rather than a binary choice. 
 While supporting both FLOW and EPS, its defaults and tuning are especially well-suited to Flow Matching models (such as Anima and MOSS).
 
 - **Test Result (`ANIMA-BASE`):** `ER_SDE` `3M` with `switch_ratio: 0.20` at **20 steps** achieved quality comparable to `euler` at **30 steps**.
+
+`sampler_1` is fixed to `euler`, while `sampler_2` is selectable by the user.
 
 Supports both **FLOW** and **EPS** models.
 Both **ANIMA** and **MOSS** use **FLOW**.
