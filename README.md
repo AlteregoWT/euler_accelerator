@@ -27,7 +27,7 @@ git clone https://github.com/AlteregoWT/euler_accelerator.git
 
 No extra dependencies required.
 
-<img width="771" height="500" alt="image" src="https://github.com/user-attachments/assets/30e2ae9b-2bb2-4900-bc38-dc21a798e3be" />
+<img width="1000" height="868" alt="image" src="https://github.com/user-attachments/assets/8c947857-e2a4-48e0-b446-0d81a9bdcc04" />
 
 ## Parameters
 
