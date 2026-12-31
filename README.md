@@ -1,7 +1,15 @@
 # euler_accelerator
 
 A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous sampling architecture to achieve equal or higher quality at the same step count. 
+It achieves higher quality at the same NFE, allowing you to match the quality of higher-step `euler` with fewer steps.
 This allows you to lower the step count while maintaining quality, effectively turning it into a speed-up node.
+
+`sampler_1` is fixed to `euler`, while `sampler_2` is selectable by the user.
+
+It turns the trade-off between stability/speed and detail quality into an adjustable spectrum rather than a binary choice. 
+While supporting both FLOW and EPS, its defaults and tuning are especially well-suited to Flow Matching models (such as Anima and MOSS).
+
+- **Test Result (`ANIMA-BASE`):** `ER_SDE` `3M` with `switch_ratio: 0.20` at **20 steps** achieved quality comparable to `euler` at **30 steps**.
 
 Supports both **FLOW** and **EPS** models.
 Both **ANIMA** and **MOSS-IMAGE** use **FLOW**.
@@ -30,6 +38,7 @@ Connect the output (`SAMPLER`) to `SamplerCustom` or `SamplerCustomAdvanced`.
 
 - **Speed & stability:** Use `ER_SDE` `3M` with `switch_ratio` around `0.30`
 - **Higher contrast & detail:** Use `DPMPP_SDE` with `3M` (low step counts may cause VAE decoding artifacts or failures)
+- **Scheduler:** Using the `simple` scheduler is recommended.
 
 ## License
 
