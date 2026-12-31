@@ -18,7 +18,7 @@ Both **ANIMA** and **MOSS-IMAGE** use **FLOW**.
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone [https://github.com/AlteregoWT/wt_euler_accelerator.git](https://github.com/AlteregoWT/wt_euler_accelerator.git)
+git clone https://github.com/AlteregoWT/wt_euler_accelerator.git
 ```
 
 No extra dependencies required.
