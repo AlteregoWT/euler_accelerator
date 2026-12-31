@@ -4,6 +4,8 @@ A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous s
 It achieves higher quality at the same NFE, allowing you to match the quality of higher-step `euler` with fewer steps.
 This allows you to lower the step count while maintaining quality, effectively turning it into a speed-up node.
 
+Its core design intent is **quality enhancement** rather than simply reducing steps: swapping directly from your current sampler (for example, `euler` at 30 steps) gives you better quality at the exact same step count and compute cost—like a drop-in, side-effect-free quality booster.
+
 `sampler_1` is fixed to `euler`, while `sampler_2` is selectable by the user.
 
 It turns the trade-off between stability/speed and detail quality into an adjustable spectrum rather than a binary choice. 
