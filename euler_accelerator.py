@@ -12,6 +12,7 @@ DPM_PP_S_NOISE = 1.0
 def _er_sde_noise_scaler(x):
     return x * (math.exp(x ** 0.3) + 10.0)
 
+
 def _er_sde_integrals(t, t0, n=ER_SDE_INTEGRATION_POINTS):
     phi_t = _er_sde_noise_scaler(t)
     phi_0 = _er_sde_noise_scaler(t0)
@@ -79,17 +80,18 @@ def _er_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_samp
     if s_next >= s:
         return history[-1][1]
 
-    r, i0, i1, i2 = _er_sde_integrals(s_next, s)
-    d_eff = _calc_er_sde_denoised(history, i0, i1, i2, order)
+    alpha_s = max(1.0 - s, 1e-6) if is_flow else 1.0
+    alpha_t = max(1.0 - s_next, 1e-6) if is_flow else 1.0
+    lam_s = s / alpha_s
+    lam_next = s_next / alpha_t
 
-    s_down = min(s_next, s * r)
-    s_up = math.sqrt(max(s_next * s_next - s_down * s_down, 0.0)) * ER_SDE_S_NOISE
+    r, i0, i1, i2 = _er_sde_integrals(lam_next, lam_s)
+    lam_history = [(_sigma_to_er_lambda(sig, is_flow), y) for sig, y in history]
+    d_eff = _calc_er_sde_denoised(lam_history, i0, i1, i2, order)
 
-    down_ratio = s_down / s
-    if is_flow:
-        x0_coeff = (1.0 - s_next) - down_ratio * (1.0 - s)
-    else:
-        x0_coeff = 1.0 - down_ratio
+    down_ratio = (alpha_t / alpha_s) * r
+    x0_coeff = alpha_t * (1.0 - r)
+    s_up = alpha_t * math.sqrt(max(lam_next * lam_next - (lam_s * r) ** 2, 0.0)) * ER_SDE_S_NOISE
 
     x_next = down_ratio * x + x0_coeff * d_eff
     if s_up > 0.0:
@@ -101,6 +103,12 @@ def _sigma_to_half_log_snr(s, is_flow):
         s_safe = min(max(s, 1e-12), 1.0 - 1e-6)
         return math.log((1.0 - s_safe) / s_safe)
     return -math.log(max(s, 1e-12))
+
+def _sigma_to_er_lambda(s, is_flow):
+    if is_flow:
+        alpha = max(1.0 - s, 1e-6)
+        return s / alpha
+    return s
 
 def _dpmpp_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_sampler, is_flow):
     if s_next >= s:
