@@ -1,4 +1,4 @@
-# euler_accelerator
+# Euler Accelerator
 
 A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous sampling architecture to achieve equal or higher quality at the same step count. 
 It achieves higher quality at the same NFE, allowing you to match the quality of higher-step `euler` with fewer steps.
