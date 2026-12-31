@@ -9,11 +9,11 @@ Its core design intent is **quality enhancement** rather than simply reducing st
 It turns the trade-off between stability/speed and detail quality into an adjustable spectrum rather than a binary choice. 
 While supporting both FLOW and EPS, its defaults and tuning are especially well-suited to Flow Matching models (such as Anima and MOSS).
 
+`sampler_1` is fixed to `euler`, while `sampler_2` is selectable by the user.
+
 - **Test Result (`ANIMA-BASE`):** `ER_SDE` `3M` with `switch_ratio: 0.30` at **20 steps** achieved quality comparable to `euler` at **30 steps**.
 
 <img width="2532" height="881" alt="image" src="https://github.com/user-attachments/assets/62df69b5-22dd-47a7-ae16-357768b775bb" />
-
-`sampler_1` is fixed to `euler`, while `sampler_2` is selectable by the user.
 
 Supports both **FLOW** and **EPS** models.
 Both **ANIMA** and **MOSS** use **FLOW**.
