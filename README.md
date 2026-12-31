@@ -4,6 +4,7 @@ A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous s
 This allows you to lower the step count while maintaining quality, effectively turning it into a speed-up node.
 
 Supports both **FLOW** and **EPS** models.
+Both **ANIMA** and **MOSS-IMAGE** use **FLOW**.
 
 ## Installation
 
