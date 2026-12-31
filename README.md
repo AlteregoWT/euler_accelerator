@@ -37,6 +37,7 @@ No extra dependencies required.
 Connect the output (`SAMPLER`) to `SamplerCustom` or `SamplerCustomAdvanced`.
 
 - **Speed & stability:** Use `ER_SDE` `3M` with `switch_ratio` around `0.30`
+- **Speed & creativity:** Use `DPMPP_SDE` `2M` with `switch_ratio` around `0.20`–`0.30`.
 - **Higher contrast & detail:** Use `DPMPP_SDE` with `3M` (low step counts may cause VAE decoding artifacts or failures)
 - **Scheduler:** Using the `simple` scheduler is recommended.
 
