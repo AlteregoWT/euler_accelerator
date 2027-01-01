@@ -14,7 +14,7 @@ While supporting both FLOW and EPS, its defaults and tuning are especially well-
 Supports both **FLOW** and **EPS** models.
 Both **ANIMA** and **MOSS** use **FLOW**.
 
-- **Test Result (`ANIMA-BASE`):** `ER_SDE` `3M` with `switch_ratio: 0.30` at **20 steps** achieved quality comparable to `euler` at **30 steps**.
+- **Test Result (`ANIMA-BASE`):** `ER_SDE (Sigma-space)` `3M` with `switch_ratio: 0.30` at **20 steps** achieved quality comparable to `euler` at **30 steps**.
 
 <img width="2532" height="881" alt="image" src="https://github.com/user-attachments/assets/62df69b5-22dd-47a7-ae16-357768b775bb" />
 
