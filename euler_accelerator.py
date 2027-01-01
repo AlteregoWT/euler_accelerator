@@ -98,6 +98,27 @@ def _er_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_samp
         x_next = x_next + noise_sampler(sigma_t, sigma_next_t) * s_up
     return x_next
 
+def _er_sde_sigma_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_sampler, is_flow):
+    if s_next >= s:
+        return history[-1][1]
+
+    r, i0, i1, i2 = _er_sde_integrals(s_next, s)
+    d_eff = _calc_er_sde_denoised(history, i0, i1, i2, order)
+
+    s_down = min(s_next, s * r)
+    s_up = math.sqrt(max(s_next * s_next - s_down * s_down, 0.0)) * ER_SDE_S_NOISE
+
+    down_ratio = s_down / s
+    if is_flow:
+        x0_coeff = (1.0 - s_next) - down_ratio * (1.0 - s)
+    else:
+        x0_coeff = 1.0 - down_ratio
+
+    x_next = down_ratio * x + x0_coeff * d_eff
+    if s_up > 0.0:
+        x_next = x_next + noise_sampler(sigma_t, sigma_next_t) * s_up
+    return x_next
+
 def _sigma_to_half_log_snr(s, is_flow):
     if is_flow:
         s_safe = min(max(s, 1e-12), 1.0 - 1e-6)
@@ -175,7 +196,7 @@ def _dpmpp_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_s
 
 class EulerAccelerator:
     MODEL_TYPE_LIST = ["FLOW", "EPS"]
-    SAMPLER_LIST = ["ER_SDE", "DPMPP_SDE"]
+    SAMPLER_LIST = ["ER_SDE", "DPMPP_SDE", "ER_SDE (Sigma-space)"]
     ORDER_LIST = ["1M", "2M", "3M"]
 
     @classmethod
@@ -235,6 +256,10 @@ class EulerAccelerator:
                     x = _euler_ode_step(x, s, s_next, denoised)
                 elif sampler_2 == "ER_SDE":
                     x = _er_sde_step(
+                        x, sigma_t, sigma_next_t, s, s_next, o2, history, noise_sampler, is_flow
+                    )
+                elif sampler_2 == "ER_SDE (Sigma-space)":
+                    x = _er_sde_sigma_step(
                         x, sigma_t, sigma_next_t, s, s_next, o2, history, noise_sampler, is_flow
                     )
                 elif sampler_2 == "DPMPP_SDE":
