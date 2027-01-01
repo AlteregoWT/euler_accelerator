@@ -1,5 +1,7 @@
 # Euler Accelerator
 
+> **A drop-in quality accelerator for ComfyUI** — better quality at the same steps, or comparable quality in fewer.
+
 A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous sampling architecture to achieve equal or higher quality at the same step count. 
 It achieves higher quality at the same NFE, allowing you to match the quality of higher-step `euler` with fewer steps.
 This allows you to lower the step count while maintaining quality, effectively turning it into a speed-up node.
