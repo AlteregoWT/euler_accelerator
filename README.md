@@ -34,7 +34,7 @@ No extra dependencies required.
 | Parameter | Options / Range | Default | Description |
 | --- | --- | --- | --- |
 | `model_type` | `FLOW`, `EPS` | `FLOW` | Model type. |
-| `sampler_2` | `ER_SDE`, `DPMPP_SDE` | `ER_SDE` | Second-stage sampler. |
+| `sampler_2` | `ER_SDE`, `DPMPP_SDE`, `ER_SDE (Sigma-space)` | `ER_SDE` | Second-stage sampler. |
 | `order_2` | `1M`, `2M`, `3M` | `3M` | Order of the second-stage sampler. |
 | `switch_ratio` | `0.0` – `1.0` | `0.30` | Step ratio before switching to the second stage. |
 
@@ -47,6 +47,7 @@ Connect the output (`SAMPLER`) to `SamplerCustom` or `SamplerCustomAdvanced`.
 - **Higher contrast & detail:** Use `DPMPP_SDE` with `3M` (low step counts may cause VAE decoding artifacts or failures)
 - **Lower step counts:** Setting `switch_ratio` around `0.50` can significantly reduce the required step count, though avoid setting it too high
 - **Scheduler:** Using the `simple` scheduler is recommended
+- **Composition consistency (`ER_SDE (Sigma-space)`):** Runs ER-SDE directly in `s` space; under `FLOW`, it stays closer to `euler` composition and props with gentler detail refinement (equivalent to `ER_SDE` under `EPS`)
 
 ## License
 
