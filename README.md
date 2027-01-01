@@ -16,7 +16,7 @@ Both **ANIMA** and **MOSS** use **FLOW**.
 
 - **Test Result (`ANIMA-BASE`):** `ER_SDE` `3M` with `switch_ratio: 0.30` at **20 steps** achieved quality comparable to `euler` at **30 steps**.
 
-<img width="1917" height="1395" alt="image" src="https://github.com/user-attachments/assets/973c7322-08c9-4d4f-8987-c8275419b0d1" />
+<img width="1917" height="1395" alt="image" src="https://github.com/user-attachments/assets/d671aa2d-91c5-4019-ac46-a63e1c86459d" />
 
 ## Installation
 
