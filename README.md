@@ -44,11 +44,11 @@ No extra dependencies required.
 
 Connect the output (`SAMPLER`) to `SamplerCustom` or `SamplerCustomAdvanced`.
 
+- **Scheduler:** Using the `simple` scheduler is recommended
 - **Speed & stability:** Use `ER_SDE` `3M` with `switch_ratio` around `0.30`
 - **Speed & creativity:** Use `DPMPP_SDE` `2M` with `switch_ratio` around `0.20`–`0.30`
 - **Higher contrast & detail:** Use `DPMPP_SDE` with `3M` (low step counts may cause VAE decoding artifacts or failures)
 - **Lower step counts:** Setting `switch_ratio` around `0.50` can significantly reduce the required step count, though avoid setting it too high
-- **Scheduler:** Using the `simple` scheduler is recommended
 - **Composition consistency (`ER_SDE (Sigma-space)`):** Runs ER-SDE directly in `s` space; under `FLOW`, it stays closer to `euler` composition and props with gentler detail refinement (equivalent to `ER_SDE` under `EPS`)
 
 ## License
