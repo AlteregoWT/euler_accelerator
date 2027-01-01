@@ -227,7 +227,7 @@ class EulerAccelerator:
             switch_step = round(total_steps * switch_ratio)
 
             if noise_sampler is None:
-                noise_sampler = default_noise_sampler(x)
+                noise_sampler = extra_args.get("noise_sampler") or default_noise_sampler(x)
 
             history = []
 
