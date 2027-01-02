@@ -4,6 +4,7 @@
 
 euler or er_sde? ODE or SDE? Stop choosing.
 - Probably the last "lazy" sampler node you'll ever need.
+
 Every model page lists samplers with their own pros and cons — making it hard to pick just one.
 Euler Accelerator solves the dilemma in one node.
 You get clean, predictable composition and creativity along with crisp lines and rich detail — all in one drop-in sampler, at the exact same step count as standard euler.
