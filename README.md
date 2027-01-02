@@ -9,6 +9,7 @@ Euler Accelerator solves the dilemma in one node.
 You get clean, predictable composition and creativity along with crisp lines and rich detail — all in one drop-in sampler, at the exact same step count as standard euler.
 - Probably the last "lazy" sampler node you'll ever need.
 
+
 A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous sampling architecture to achieve equal or higher quality at the same step count. 
 It achieves higher quality at the same NFE, allowing you to match the quality of higher-step `euler` with fewer steps.
 This allows you to lower the step count while maintaining quality, effectively turning it into a speed-up node.
