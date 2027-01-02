@@ -8,7 +8,7 @@
 Every model page lists samplers with their own pros and cons — making it hard to pick just one.
 
 **Euler Accelerator solves the dilemma in one node.**
-You get clean, predictable composition and creativity along with crisp lines and rich detail — all in one drop-in sampler, at the exact same step count as `standard euler`.
+You get clean, predictable composition and creativity along with crisp lines and rich detail — all in one drop-in sampler, at the exact same step count as standard euler.
 
 A custom ComfyUI sampler node (**EulerAccelerator**) that uses a heterogeneous sampling architecture to achieve equal or higher quality at the same step count. 
 It achieves higher quality at the same NFE, allowing you to match the quality of higher-step `euler` with fewer steps.
