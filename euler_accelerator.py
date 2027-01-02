@@ -78,7 +78,7 @@ def _euler_ode_step(x, s, s_next, denoised):
 
 def _er_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_sampler, is_flow):
     if s_next >= s:
-        return history[-1][1]
+        return x
 
     alpha_s = max(1.0 - s, 1e-6) if is_flow else 1.0
     alpha_t = max(1.0 - s_next, 1e-6) if is_flow else 1.0
@@ -100,7 +100,7 @@ def _er_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_samp
 
 def _er_sde_sigma_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_sampler, is_flow):
     if s_next >= s:
-        return history[-1][1]
+        return x
 
     r, i0, i1, i2 = _er_sde_integrals(s_next, s)
     d_eff = _calc_er_sde_denoised(history, i0, i1, i2, order)
@@ -133,13 +133,13 @@ def _sigma_to_er_lambda(s, is_flow):
 
 def _dpmpp_sde_step(x, sigma_t, sigma_next_t, s, s_next, order, history, noise_sampler, is_flow):
     if s_next >= s:
-        return history[-1][1]
+        return x
 
     lambda_s = _sigma_to_half_log_snr(s, is_flow)
     lambda_t = _sigma_to_half_log_snr(s_next, is_flow)
     h = lambda_t - lambda_s
     if h <= 0.0:
-        return history[-1][1]
+        return x
 
     a = 1.0 + DPM_PP_ETA
     h_eta = a * h
